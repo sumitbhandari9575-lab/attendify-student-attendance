@@ -137,6 +137,42 @@ hr {
 # ---------------- DATABASE CONNECTION ----------------
 def get_connection():
     return sqlite3.connect(DB_NAME)
+    def init_db():
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS students (
+            student_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            roll_number TEXT UNIQUE NOT NULL,
+            student_name TEXT NOT NULL,
+            class_name TEXT NOT NULL
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS sessions (
+            session_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            session_date TEXT NOT NULL,
+            subject TEXT NOT NULL,
+            class_name TEXT NOT NULL
+        )
+    """)
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS attendance (
+            attendance_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            session_id INTEGER NOT NULL,
+            student_id INTEGER NOT NULL,
+            status TEXT NOT NULL,
+            UNIQUE(session_id, student_id)
+        )
+    """)
+
+    conn.commit()
+    conn.close()
+
+init_db()
 
 def get_count(query, params=()):
     conn = get_connection()
