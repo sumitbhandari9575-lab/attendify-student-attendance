@@ -133,11 +133,12 @@ hr {
 }
 </style>
 """, unsafe_allow_html=True)
-
 # ---------------- DATABASE CONNECTION ----------------
 def get_connection():
     return sqlite3.connect(DB_NAME)
-    def init_db():
+
+
+def init_db():
     conn = get_connection()
     cursor = conn.cursor()
 
@@ -172,7 +173,9 @@ def get_connection():
     conn.commit()
     conn.close()
 
+
 init_db()
+
 
 def get_count(query, params=()):
     conn = get_connection()
