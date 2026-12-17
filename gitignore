@@ -1,0 +1,5 @@
+attendance.db
+attendance_report.csv
+streamlit.log
+__pycache__/
+.config/
